@@ -138,6 +138,7 @@ CREATE TABLE IF NOT EXISTS attendance_locations (
     branch_id               UUID NOT NULL REFERENCES branches(id) ON DELETE CASCADE,
     location_name           VARCHAR(150) NOT NULL,
     address                 TEXT NOT NULL,
+    maps_link               TEXT,
     latitude                DOUBLE PRECISION NOT NULL,
     longitude               DOUBLE PRECISION NOT NULL,
     allowed_radius_meters   INTEGER NOT NULL DEFAULT 150 CHECK (allowed_radius_meters > 0),

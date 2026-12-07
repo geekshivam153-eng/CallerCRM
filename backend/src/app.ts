@@ -4,8 +4,11 @@ import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
+import { attendanceRouter } from './routes/attendanceRoutes';
 import { authRouter } from './routes/authRoutes';
 import { branchRouter } from './routes/branchRoutes';
+import { callerRouter } from './routes/callerRoutes';
+import { leaveRouter } from './routes/leaveRoutes';
 
 export function createApp() {
   const app = express();
@@ -42,6 +45,9 @@ export function createApp() {
 
   app.use('/api/v1/auth', authLimiter, authRouter);
   app.use('/api/v1/branches', branchRouter);
+  app.use('/api/v1/attendance', attendanceRouter);
+  app.use('/api/v1/leaves', leaveRouter);
+  app.use('/api/v1/caller', callerRouter);
 
   app.use(errorHandler);
   return app;

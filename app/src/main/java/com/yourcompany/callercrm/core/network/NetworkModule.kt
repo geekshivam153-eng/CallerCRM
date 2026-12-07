@@ -5,6 +5,7 @@ import com.yourcompany.callercrm.core.config.ApiConfig
 import com.yourcompany.callercrm.core.security.SessionStorage
 import com.yourcompany.callercrm.core.session.SessionManager
 import com.yourcompany.callercrm.data.remote.api.AuthApiService
+import com.yourcompany.callercrm.data.remote.api.CrmApiService
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -55,4 +56,7 @@ object NetworkModule {
 
     fun createAuthApi(retrofit: Retrofit): AuthApiService =
         retrofit.create(AuthApiService::class.java)
+
+    fun createCrmApi(retrofit: Retrofit): CrmApiService =
+        retrofit.create(CrmApiService::class.java)
 }

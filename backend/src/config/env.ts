@@ -1,15 +1,22 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-dotenv.config();
+if (process.env.NODE_ENV !== 'test') {
+  dotenv.config();
+}
+
+const isTest = process.env.NODE_ENV === 'test';
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
-  DB_DRIVER: z.enum(['pg', 'pglite']).default('pg'),
+  DB_DRIVER: z.enum(['pg', 'pglite']).default(isTest ? 'pglite' : 'pg'),
   DATABASE_URL: z.string().optional(),
-  PGLITE_DATA_DIR: z.string().default('.pglite-data'),
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  PGLITE_DATA_DIR: z.string().default(isTest ? 'memory://' : '.pglite-data'),
+  JWT_SECRET: z
+    .string()
+    .min(32, 'JWT_SECRET must be at least 32 characters')
+    .default(isTest ? 'test_secret_key_for_caller_crm_must_be_32_plus_chars' : ''),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   DEFAULT_BRANCH_TIMEZONE: z.string().default('Asia/Kolkata'),
   DAILY_RESET_HOUR: z.coerce.number().int().min(0).max(23).default(6),

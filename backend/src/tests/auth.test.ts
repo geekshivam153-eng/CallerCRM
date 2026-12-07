@@ -205,5 +205,5 @@ test('super admin can fetch branch selection dashboard cards', async () => {
   assert.equal(branchesBody.success, true);
   assert.equal(branchesBody.data.length, 1);
   assert.equal(branchesBody.data[0].branch_code, 'BR-HQ-01');
-  assert.equal(branchesBody.data[0].total_registered_callers, 1);
+  assert.equal(branchesBody.data[0].total_registered_callers, 2);
 });

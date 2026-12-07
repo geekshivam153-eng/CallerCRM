@@ -11,16 +11,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class LoginUiState(
-    val branchCode: String = "",
+    val branchCode: String = "BR-HQ-01",
     val identifier: String = "",
     val password: String = "",
     val isPasswordVisible: Boolean = false,
     val isLoading: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
 )
 
 class LoginViewModel(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -42,14 +42,14 @@ class LoginViewModel(
         _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
     }
 
-    fun submitLogin() {
+    fun submitLogin(onAuthenticated: () -> Unit) {
         val current = _uiState.value
         val branch = current.branchCode.trim()
         val id = current.identifier.trim()
         val pass = current.password
 
         if (branch.isEmpty()) {
-            _uiState.update { it.copy(errorMessage = "Please enter your Branch Code (e.g. BR-MUM-01).") }
+            _uiState.update { it.copy(errorMessage = "Please select your Branch Code (e.g. BR-HQ-01).") }
             return
         }
         if (id.isEmpty()) {
@@ -66,20 +66,21 @@ class LoginViewModel(
             val result = authRepository.login(
                 identifier = id,
                 password = pass,
-                branchCode = branch
+                branchCode = branch,
             )
             result.fold(
                 onSuccess = {
                     _uiState.update { it.copy(isLoading = false, password = "", errorMessage = null) }
+                    onAuthenticated()
                 },
                 onFailure = { error ->
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = error.message ?: "Authentication failed"
+                            errorMessage = error.message ?: "Authentication failed",
                         )
                     }
-                }
+                },
             )
         }
     }
